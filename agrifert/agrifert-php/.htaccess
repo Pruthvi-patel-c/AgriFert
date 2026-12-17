@@ -1,0 +1,14 @@
+Options -Indexes
+
+DirectoryIndex index.php
+
+# Never serve SQL, Markdown, logs or setup notes by direct URL.
+<FilesMatch "\.(sql|md|log|ini|env)$">
+    Require all denied
+</FilesMatch>
+
+# Internal folders are PHP includes and data files, not public pages.
+RedirectMatch 404 /(config|includes|data|lang|sql)/
+
+# If the app is installed at the domain root, this gives a branded 404.
+# ErrorDocument 404 /404.php

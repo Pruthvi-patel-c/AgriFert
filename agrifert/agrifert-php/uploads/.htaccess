@@ -1,0 +1,22 @@
+# Agrifert 2.0 — uploads
+# Scanned plant photographs only. Scripts must never execute here.
+Options -Indexes
+
+# Kill handlers/types that would let a script run, whatever its extension.
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .phps .pl .py .cgi .sh
+RemoveType    .php .phtml .phar
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php5.c>
+    php_flag engine off
+</IfModule>
+
+# Deny every executable / server-side extension outright.
+<FilesMatch "\.(?i:php|phtml|phar|php\d|phps|pl|py|cgi|sh|htaccess|ini|env|sql|md)$">
+    Require all denied
+</FilesMatch>

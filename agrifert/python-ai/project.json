@@ -1,0 +1,27 @@
+{
+  "Python": "3.12",
+  "source": {
+    "dir": "python-ai",
+    "virtualenv": ".venv-ai"
+  },
+  "install": {
+    "steps": [
+      "cd python-ai",
+      ".venv-ai/bin/pip install -r requirements.txt"
+    ]
+  },
+  "start": {
+    "steps": [
+      "python-ai/.venv-ai/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --log-level warning"
+    ]
+  },
+  "stop": {
+    "steps": [
+      "pkill -f 'uvicorn app.main:app'"
+    ]
+  },
+  "config": {
+    "file": "python-ai/.env",
+    "notes": "AI_SERVICE_TOKEN must match agrifert-php/config/config.php. AI_REQUIRE_AUTH=1 by default."
+  }
+}

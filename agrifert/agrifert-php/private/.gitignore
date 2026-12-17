@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+!runtime/ai.log
+!runtime/php-server.log
+!runtime/mariadb.log
+
+# Sessions
+sessions/*
+
+# Uploads (keep, but allow .htaccess)
+uploads/*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+tmp/

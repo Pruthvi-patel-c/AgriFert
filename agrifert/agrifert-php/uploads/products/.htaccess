@@ -1,0 +1,8 @@
+# Agrifert 2.0 — product photos
+# Images only. Scripts must never execute from here.
+Options -Indexes
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .phps .pl .py .cgi .sh
+RemoveType    .php .phtml .phar
+<FilesMatch "\.(?i:php|phtml|phar|php\d|phps|pl|py|cgi|sh|htaccess|ini|env|sql|md)$">
+    Require all denied
+</FilesMatch>
